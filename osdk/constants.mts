@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-tur-tbb" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-64-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.tbbindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc6419turtbb" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc6419TurTb" as const;
-export const ONTOLOGY_DISPLAY_NAME = "TBB Industry Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for cataloging, tracking, and governing the self-regulatory rules and compliance facts published by Türkiye Bankalar Birliği (TBB) under ISIC 6419 monetary intermediation." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/tbb-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-6419-TUR-TBB Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-6419-TUR-TBB: cloud-itonami-assoc-6419-tur-tbb" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc6419TurTbbToRepositoryAnchor",
+    "fromObject": "Assoc6419TurTbbSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc6419TurTbbToCanonicalParent",
+    "fromObject": "Assoc6419TurTbbSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-6419-tur-tbb-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TbbRegulatoryRule": "entityId",
-  "MemberBank": "entityId",
-  "ComplianceFact": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "RuleRevision": "entityId",
-  "IsicClassification": "entityId"
+  "Assoc6419TurTbbSchemeEntry": "schemeEntryId",
+  "Assoc6419TurTbbConceptNode": "conceptNodeId",
+  "Assoc6419TurTbbCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc6419TurTbbReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-new-rule": {
-    "objectType": "TbbRegulatoryRule",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc6419TurTbbSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-compliance-finding": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Assoc6419TurTbbConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "publish-rule-revision": {
-    "objectType": "RuleRevision",
-    "primaryKey": "entityId"
-  },
-  "seal-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "update-bank-compliance-status": {
-    "objectType": "MemberBank",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc6419TurTbbCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

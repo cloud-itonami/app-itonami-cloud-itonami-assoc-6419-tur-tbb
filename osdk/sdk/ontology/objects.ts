@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ComplianceFact } from './objects/ComplianceFact.js';
-export { IsicClassification } from './objects/IsicClassification.js';
-export { MemberBank } from './objects/MemberBank.js';
-export { RuleRevision } from './objects/RuleRevision.js';
-export { TbbRegulatoryRule } from './objects/TbbRegulatoryRule.js';
+export { Assoc6419TurTbbConceptNode } from './objects/Assoc6419TurTbbConceptNode.js';
+export { Assoc6419TurTbbCrosswalkEdge } from './objects/Assoc6419TurTbbCrosswalkEdge.js';
+export { Assoc6419TurTbbReceipt } from './objects/Assoc6419TurTbbReceipt.js';
+export { Assoc6419TurTbbSchemeEntry } from './objects/Assoc6419TurTbbSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

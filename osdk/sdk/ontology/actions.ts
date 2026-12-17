@@ -1,5 +1,3 @@
-export { publishRuleRevision } from './actions/publishRuleRevision.js';
-export { recordComplianceFinding } from './actions/recordComplianceFinding.js';
-export { registerNewRule } from './actions/registerNewRule.js';
-export { sealAuditEntry } from './actions/sealAuditEntry.js';
-export { updateBankComplianceStatus } from './actions/updateBankComplianceStatus.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
