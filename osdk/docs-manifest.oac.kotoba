@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-assoc-6419-tur-tbb
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.assoc6419turtbb.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-tur-tbb")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5859)
+    (:md/sha256 "e7109c86b00de4a7881b498792da3dfb08bd8920fcab3882e0634e18bd724add"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/0001-kotoba-source-authority.md")
+    (:md/role :adr)
+    (:md/bytes 777)
+    (:md/sha256 "6af1c591c8af775b8fd83dfd042627bf2676659e09ea444a74e273ee1c51c074"))
+
+)

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceFact } from './ComplianceFact.js';
-import type { RuleRevision } from './RuleRevision.js';
-import type { IsicClassification } from './IsicClassification.js';
+import type { Assoc6419TurTbbSchemeEntry } from './Assoc6419TurTbbSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TbbRegulatoryRule {
+export namespace Assoc6419TurTbbReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'revisionCount'
-    | 'ruleCategory'
-    | 'ruleCode'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly complianceFacts: ComplianceFact.ObjectSet;
-    readonly isicClassification: $SingleLinkAccessor<IsicClassification>;
-    readonly revisions: RuleRevision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6419TurTbbSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +52,9 @@ export namespace TbbRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace TbbRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionCount'
+     *   display name: 'ReceiptId'
      */
-    readonly revisionCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RootCid'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace TbbRegulatoryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TbbRegulatoryRule, TbbRegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6419TurTbbReceipt, Assoc6419TurTbbReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TbbRegulatoryRule.Props = keyof TbbRegulatoryRule.Props,
-  > = $Osdk.Instance<TbbRegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc6419TurTbbReceipt.Props = keyof Assoc6419TurTbbReceipt.Props,
+  > = $Osdk.Instance<Assoc6419TurTbbReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TbbRegulatoryRule.Props = keyof TbbRegulatoryRule.Props,
+    K extends keyof Assoc6419TurTbbReceipt.Props = keyof Assoc6419TurTbbReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TbbRegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc6419TurTbbReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TbbRegulatoryRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6419TurTbbReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TbbRegulatoryRule.ObjectSet;
-    props: TbbRegulatoryRule.Props;
-    linksType: TbbRegulatoryRule.Links;
-    strictProps: TbbRegulatoryRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TbbRegulatoryRule';
-    description: 'A self-regulatory rule or circular issued by Türkiye Bankalar Birliği governing member banks.';
-    displayName: 'TBB Regulatory Rule';
+    objectSet: Assoc6419TurTbbReceipt.ObjectSet;
+    props: Assoc6419TurTbbReceipt.Props;
+    linksType: Assoc6419TurTbbReceipt.Links;
+    strictProps: Assoc6419TurTbbReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6419TurTbbReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6419-TUR-TBB.';
+    displayName: 'ASSOC-6419-TUR-TBB Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface TbbRegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceFacts: $ObjectMetadata.Link<ComplianceFact, true>;
-      isicClassification: $ObjectMetadata.Link<IsicClassification, false>;
-      revisions: $ObjectMetadata.Link<RuleRevision, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6419TurTbbSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +187,9 @@ export interface TbbRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface TbbRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionCount'
+       *   display name: 'ReceiptId'
        */
-      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RootCid'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'SchemeEntryId'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface TbbRegulatoryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TbbRegulatoryRule';
+    rid: 'ri.Assoc6419TurTbbReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TbbRegulatoryRule = {
+export const Assoc6419TurTbbReceipt = {
   type: 'object',
-  apiName: 'TbbRegulatoryRule',
+  apiName: 'Assoc6419TurTbbReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TbbRegulatoryRule',
+    rid: 'ri.Assoc6419TurTbbReceipt',
   },
-} satisfies TbbRegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as TbbRegulatoryRule;
+} satisfies Assoc6419TurTbbReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6419TurTbbReceipt;
